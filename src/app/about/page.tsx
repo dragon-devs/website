@@ -137,7 +137,7 @@ const Founder = () => (
 						Salman founded dragondevs and still writes the code. A <strong className="font-semibold text-foreground">software
 						architect and product builder</strong> with 8+ years and 30+ projects shipped end to end, and the
 						sole builder of <strong className="font-semibold text-foreground">Bizstock</strong>, our
-						offline-first inventory and POS.
+						offline-first operating system for small and mid-sized businesses.
 					</p>
 
 					<blockquote className="mt-8 border-l-2 border-primary/30 pl-6 text-xl md:text-2xl leading-relaxed text-foreground/80 font-light">

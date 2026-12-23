@@ -39,10 +39,10 @@ export const FOUNDER = {
 	role: "Founder & Principal Engineer",
 	url: "https://skdrh.com",
 	photo: {
-		src: "/salman-khan-skdrh.jpg",
-		width: 1189,
-		height: 1280,
-		alt: "Salman Khan (skdrh), founder of dragondevs, seated in front of the dragondevs logo",
+		src: "/salman-khan-skdrh-portrait.jpg",
+		width: 960,
+		height: 1033,
+		alt: "Illustrated portrait of Salman Khan (skdrh), founder of dragondevs, seated in front of the dragondevs logo",
 	},
 	profiles: {
 		x: "https://x.com/skdrh_",
