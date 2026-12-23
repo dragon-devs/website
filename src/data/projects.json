@@ -6,7 +6,7 @@
       "slug": "bizstock-inventory-pos-app",
       "category": "SaaS Product",
       "title": "Bizstock",
-      "description": "Our own offline-first inventory and point-of-sale product — billing, stock, batches and customer ledgers that run with no internet at all, then sync across desktop and Android when you want them to.",
+      "description": "Our own operating system for small and mid-sized businesses — selling, purchasing, stock, accounts, tax and reports in one app that runs with no internet at all, with an AI assistant built in.",
       "technologies": [
         "React",
         "Tauri",

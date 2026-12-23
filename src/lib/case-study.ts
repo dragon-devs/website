@@ -572,7 +572,7 @@ export const caseStudies: CaseStudyDetails[] = [
 		slug: "bizstock-inventory-pos-app",
 
 		title: "Bizstock",
-		subtitle: "Offline-first inventory & point-of-sale, on every device",
+		subtitle: "The operating system for small and mid-sized businesses",
 		category: "SaaS Product",
 		type: "products",
 
@@ -587,16 +587,16 @@ export const caseStudies: CaseStudyDetails[] = [
 		],
 
 		description:
-			"Our own product — a fast, offline-first inventory and point-of-sale system that runs on desktop and Android, syncs in real time, and speaks your language.",
+			"Our own product — an offline-first operating system for small and mid-sized businesses. Selling, purchasing, stock, accounts, tax and reports run as one system on Windows and Android, with an AI assistant that answers from the business's own records.",
 
 		challenge:
-			"Small and mid-size retailers are underserved by inventory tools that assume a perfect internet connection, live only in a browser, and charge per seat. We wanted something that works everywhere — the counter, the stockroom, a phone — even when the network drops.",
+			"A growing business ends up with a till here, a stock register there, a ledger for who owes what and a spreadsheet to add it all up. The software that promises to replace them usually assumes a perfect internet connection. We wanted one system that runs the whole business — the counter, the stockroom, the office, a delivery route — even when the network drops.",
 
 		solution:
-			"Bizstock is built local-first: data lives on the device in a local database, so the app stays instant and fully usable offline, then syncs in real time when it's back online. Native barcode scanning, label generation and Excel / PDF export make everyday stock work fast — and it ships from a single codebase to both desktop and Android, fully multilingual with right-to-left support.",
+			"In Bizstock a sale moves the stock, the customer's balance, the tax and the profit together, so nothing is typed twice. It's built local-first: data lives on the device, every part works offline, and devices sync when they're back online. The same app adapts to each trade, from a pharmacy's expiry dates to a distributor's routes, and ships to Windows and Android from a single codebase.",
 
 		results:
-			"An actively developed product that runs across desktop and mobile from one codebase, works offline by design, and serves users in English and Urdu — including full right-to-left layouts, with Arabic next.",
+			"One actively developed product for nine kinds of business, from retail and pharmacies to restaurants, distribution and light manufacturing. It runs on desktop and mobile from one codebase, works offline by design, and serves users in English, Urdu and Arabic, including full right-to-left layouts.",
 
 		owner: {
 			name: "dragondevs",
@@ -610,12 +610,12 @@ export const caseStudies: CaseStudyDetails[] = [
 			{
 				phase: "Foundations",
 				duration: "Phase 1",
-				description: "Local-first data layer and the core inventory model.",
+				description: "Local-first data layer and one core model for stock, sales and money.",
 			},
 			{
-				phase: "POS & Scanning",
+				phase: "Selling, Purchasing & Ledgers",
 				duration: "Phase 2",
-				description: "Point-of-sale, barcode scanning and label generation.",
+				description: "Checkout, supplier purchases, customer and supplier ledgers, and barcode scanning.",
 			},
 			{
 				phase: "Sync & Export",
@@ -647,7 +647,10 @@ export const caseStudies: CaseStudyDetails[] = [
 			"Offline-first: fully usable with no internet connection",
 			"Real-time sync across devices when back online",
 			"Native barcode scanning and barcode / QR generation",
-			"Point-of-sale checkout and inventory management",
+			"Selling, purchasing, stock, ledgers, tax and reports in one system",
+			"AI assistant that answers questions from the business's own records",
+			"Reads a supplier's bill into a purchase from a photo or PDF",
+			"Adapts to nine trades: batches and expiry, IMEIs, recipes, routes, production runs",
 			"Excel and PDF export for reports and records",
 			"Cross-platform — desktop and Android from one codebase",
 			"Multilingual: English, Arabic and Urdu with right-to-left support",
@@ -661,7 +664,7 @@ export const caseStudies: CaseStudyDetails[] = [
 		content: [
 			{
 				type: "paragraph",
-				content: "Bizstock is our own product — the one we build the way we think inventory software should work. It's a fast, offline-first inventory and point-of-sale system for the shops and businesses that get overlooked by browser-only, always-online tools.",
+				content: "Bizstock is our own product — an operating system for small and mid-sized businesses. Selling, purchasing, stock, customer and supplier accounts, tax and reports run as one offline-first system, built for the businesses that get overlooked by browser-only, always-online tools.",
 			},
 			{
 				type: "h2",
@@ -669,14 +672,15 @@ export const caseStudies: CaseStudyDetails[] = [
 			},
 			{
 				type: "paragraph",
-				content: "Most inventory and POS tools quietly assume two things: a reliable internet connection and a computer with a browser open all day. On a real shop floor, neither is guaranteed. Connections drop, work happens on phones and in stockrooms, and every extra seat costs money. We saw room for something that simply works — everywhere, all the time.",
+				content: "Most small businesses run on a patchwork: one tool to sell, another for stock, a notebook for credit and a spreadsheet to make sense of it. Most business software would replace that patchwork, but it quietly assumes a reliable internet connection and a browser open all day. Connections drop, and work happens on phones, in stockrooms and on delivery routes. We saw room for one system that covers the whole business and simply works — everywhere, all the time.",
 			},
 			{
 				type: "list",
 				items: [
 					"Keep working when the internet doesn't",
+					"Replace the till, the stock register, the ledger and the spreadsheet with one system",
 					"Run on the counter and in your pocket, not just in a browser",
-					"Make everyday stock tasks — scanning, counting, selling — fast",
+					"Fit the trade, whether that means expiry dates, IMEIs, recipes or delivery routes",
 					"Speak the languages our users actually use, right-to-left included",
 				],
 			},
@@ -707,16 +711,32 @@ export const caseStudies: CaseStudyDetails[] = [
 			},
 			{
 				type: "h3",
-				content: "Built for the Shop Floor",
+				content: "One App, Nine Kinds of Business",
 			},
 			{
 				type: "paragraph",
-				content: "Native barcode scanning, barcode and QR generation, a quick point-of-sale flow, and one-tap Excel and PDF export cover the tasks that fill a working day.",
+				content: "A pharmacy tracks batches and expiry dates. A phone shop follows an IMEI from purchase to sale. A restaurant sells a dish and the ingredients come out of stock. A distributor runs areas, routes and salesmen, and a small factory turns raw material into finished goods. Retail, grocery, clothing and repair services run on it too, and each business works with the parts that suit it.",
+			},
+			{
+				type: "h3",
+				content: "An Assistant That Knows the Business",
+			},
+			{
+				type: "paragraph",
+				content: "Ask how much was sold today, in plain words, and the built-in AI assistant answers from the business's own records. Photograph a supplier's bill and Bizstock reads it into a purchase.",
+			},
+			{
+				type: "h3",
+				content: "Built for the Working Day",
+			},
+			{
+				type: "paragraph",
+				content: "Fast checkout, native barcode scanning, barcode and QR generation, collection sheets for money owed, and one-tap Excel and PDF export cover the tasks that fill a working day.",
 			},
 			{
 				type: "imageGrid",
 				images: [
-					{ url: "/bizstock/pos-dark.png", alt: "Bizstock point of sale with a product grid and a live cart", caption: "Fast point-of-sale" },
+					{ url: "/bizstock/pos-dark.png", alt: "Selling in Bizstock, with a product grid and a live cart", caption: "Selling, tied to stock and accounts" },
 					{ url: "/bizstock/search-dark.png", alt: "Ctrl+K search in Bizstock reaching any screen, setting or report", caption: "Search reaches every screen" },
 				],
 				gridCols: 2,
@@ -748,16 +768,16 @@ export const caseStudies: CaseStudyDetails[] = [
 		],
 
 		seo: {
-			title: "Bizstock — Offline-First Inventory & POS App | dragondevs",
+			title: "Bizstock — Offline-First Business Operating System | dragondevs",
 			description:
-				"Bizstock is dragondevs' own offline-first inventory and point-of-sale product: cross-platform desktop and Android, real-time sync, barcode scanning, and multilingual right-to-left support.",
+				"Bizstock is dragondevs' own operating system for small and mid-sized businesses: selling, purchasing, stock, ledgers, tax and reports in one offline-first app with an AI assistant.",
 			keywords: [
-				"inventory management software",
-				"point of sale app",
+				"business operating system",
+				"small business management software",
 				"offline-first app",
 				"Tauri app",
-				"cross-platform POS",
-				"barcode inventory",
+				"offline business software",
+				"AI business assistant",
 				"bizstock",
 				"dragondevs",
 			],
