@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import MagnetButton from "@/components/custom/MagnetButton";
 import { Closer } from "@/components/site/Closer";
+import { ProjectLogo } from "@/components/site/ProjectLogo";
 import { Shot } from "@/components/site/Shot";
 import { PROJECTS } from "@/data/work";
 import { jsonLd, pageMeta, projectSchema } from "@/lib/seo";
@@ -56,20 +57,16 @@ export default async function ProjectPage({ params }: PageProps) {
   return (
     <main>
       <script {...jsonLd(projectSchema(project))} />
-      <header className="wrap pt-32 md:pt-44">
-        <h1 className="title-xl">{project.name}</h1>
-        <p className="mt-4 max-w-[34ch] text-balance text-2xl text-muted-foreground md:text-3xl md:leading-snug">
-          {project.line}
-        </p>
-        {project.link && (
-          <div className="mt-8 w-fit">
-            <MagnetButton
-              label={`Visit ${project.link.label}`}
-              href={project.link.href}
-              external
-            />
+      <header className="wrap pt-24 md:pt-28">
+        <div className="md:relative">
+          <div className="flex items-center gap-4">
+            <ProjectLogo project={project} />
+            <h1 className="title-xl">{project.name}</h1>
           </div>
-        )}
+          <p className="mt-4 max-w-[34ch] text-balance text-2xl text-muted-foreground md:text-3xl md:leading-snug">
+            {project.line}
+          </p>
+        </div>
         <div className="cut mt-12 bg-foreground/10 p-px">
           <Shot
             shot={cover}
@@ -77,14 +74,25 @@ export default async function ProjectPage({ params }: PageProps) {
             className="cut"
           />
         </div>
-        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-5">
-          {facts.map(([term, value]) => (
-            <div key={term}>
-              <dt className="text-muted-foreground">{term}</dt>
-              <dd className="font-medium">{value}</dd>
+        <div className="mt-8 flex flex-col gap-8 md:flex-row md:items-start md:justify-between md:gap-12">
+          <dl className="flex min-w-0 flex-wrap gap-x-10 gap-y-5">
+            {facts.map(([term, value]) => (
+              <div key={term}>
+                <dt className="text-muted-foreground">{term}</dt>
+                <dd className="font-medium">{value}</dd>
+              </div>
+            ))}
+          </dl>
+          {project.link && (
+            <div className="w-fit shrink-0">
+              <MagnetButton
+                label={`Visit ${project.link.label}`}
+                href={project.link.href}
+                external
+              />
             </div>
-          ))}
-        </dl>
+          )}
+        </div>
       </header>
 
       <div className="wrap space-y-16 pt-20 md:space-y-20 md:pt-28">

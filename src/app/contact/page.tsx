@@ -23,7 +23,7 @@ const WAYS = [
 
 export default function ContactPage() {
   return (
-    <main className="wrap grid gap-x-16 gap-y-14 pb-28 pt-32 md:pt-44 lg:grid-cols-[5fr_6fr]">
+    <main className="wrap grid gap-x-16 gap-y-14 pb-28 pt-24 md:pt-28 lg:grid-cols-[5fr_6fr]">
       <div>
         <h1 className="title-xl max-w-[12ch]">Tell us what you need.</h1>
         <p className="mt-6 max-w-[40ch] text-lg text-muted-foreground md:text-xl">

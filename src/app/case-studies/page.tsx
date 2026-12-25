@@ -14,7 +14,7 @@ export const metadata: Metadata = pageMeta({
 export default function WorkPage() {
   return (
     <main>
-      <header className="wrap pb-12 pt-32 md:pb-16 md:pt-44">
+      <header className="wrap pb-10 pt-24 md:pb-12 md:pt-28">
         <h1 className="title-xl">Our work</h1>
         <p className="mt-6 max-w-[50ch] text-lg text-muted-foreground md:text-xl">
           Two for clients, two of our own. Open one to see the problem, what we

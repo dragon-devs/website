@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { ArrowUp } from 'lucide-react';
+import { UpIcon } from '@/components/site/Icons';
 import { useTheme } from 'next-themes';
 
 const BackToTopButton = () => {
@@ -49,7 +49,7 @@ const BackToTopButton = () => {
 					onClick={scrollToTop}
 					className={`${baseStyles} ${themeBg} ${themeBorder} hover:bg-primary/20 hover:border-primary/40`}
 				>
-					<ArrowUp
+					<UpIcon
 						size={20}
 						className={`${iconColor} transition-colors hover:text-primary`}
 					/>

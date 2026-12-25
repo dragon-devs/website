@@ -2,10 +2,18 @@
 
 import Link from 'next/link';
 import React, { useEffect, useState } from 'react';
-import { FolderOpen, Home, Mail, Menu, Settings, User, X } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import Magnet from '@/components/Magnet';
+import {
+    AboutIcon,
+    CloseIcon,
+    ContactIcon,
+    HomeIcon,
+    MenuIcon,
+    ServicesIcon,
+    WorkIcon,
+} from '@/components/site/Icons';
 import ThemeToggle from '@/components/ThemeToggle';
 import { useFinePointer } from '@/lib/use-fine-pointer';
 import { cn } from '@/lib/utils';
@@ -18,11 +26,11 @@ type NavItem = {
 };
 
 const navItems: NavItem[] = [
-    { id: 'home', icon: Home, label: 'Home', href: '/' },
-    { id: 'about', icon: User, label: 'About', href: '/about' },
-    { id: 'case-studies', icon: FolderOpen, label: 'Work', href: '/case-studies' },
-    { id: 'services', icon: Settings, label: 'Services', href: '/services' },
-    { id: 'contact', icon: Mail, label: 'Contact', href: '/contact' },
+    { id: 'home', icon: HomeIcon, label: 'Home', href: '/' },
+    { id: 'about', icon: AboutIcon, label: 'About', href: '/about' },
+    { id: 'case-studies', icon: WorkIcon, label: 'Work', href: '/case-studies' },
+    { id: 'services', icon: ServicesIcon, label: 'Services', href: '/services' },
+    { id: 'contact', icon: ContactIcon, label: 'Contact', href: '/contact' },
 ];
 
 /**
@@ -52,7 +60,7 @@ const NavIcon = ({ item, mobile = false, onNavigate }: NavIconProps) => {
 
     const icon = (
         <Icon
-            size={18}
+            size={20}
             className={cn(
                 'transition-colors duration-200',
                 isActive ? 'text-primary' : 'text-muted-foreground group-hover:text-foreground'
@@ -237,9 +245,9 @@ const MinimalNavbar = () => {
                     )}
                 >
                     {isMobileOpen ? (
-                        <X size={18} className="text-foreground" />
+                        <CloseIcon size={18} className="text-foreground" />
                     ) : (
-                        <Menu size={18} className="text-foreground" />
+                        <MenuIcon size={20} className="text-foreground" />
                     )}
                 </button>
 

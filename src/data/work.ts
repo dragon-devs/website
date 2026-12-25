@@ -28,6 +28,8 @@ export interface Project {
   built: string;
   points: string[];
   result: string;
+  /** Its own logo. `light` is only needed when one file can't serve both themes. */
+  logo: { src: string; light?: string; w: number; h: number };
   /** The first one is the cover. */
   shots: Shot[];
   /** Tall phone pictures, shown side by side. */
@@ -39,6 +41,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "bizstock",
     name: "Bizstock",
+    logo: { src: "/logos/bizstock.svg", w: 200, h: 200 },
     line: "The AI-native operating system for a whole business.",
     kind: "Our own product",
     what: "AI-native business operating system",
@@ -78,31 +81,19 @@ export const PROJECTS: Project[] = [
         h: 1360,
         alt: "The Bizstock assistant answering a question about best sellers with a summary and a table",
       },
-      {
-        src: "/bizstock/ledger",
-        w: 2560,
-        h: 1360,
-        alt: "A customer ledger in Bizstock with every payment and a running balance",
-      },
-      {
-        src: "/bizstock/reports",
-        w: 2560,
-        h: 1360,
-        alt: "The list of reports in Bizstock, from sales and staff to customers",
-      },
     ],
     phones: [
+      {
+        src: "/bizstock/phone-dashboard",
+        w: 1080,
+        h: 2400,
+        alt: "The Bizstock dashboard on a phone, with revenue, sales and money owed",
+      },
       {
         src: "/bizstock/phone-till",
         w: 1080,
         h: 2400,
         alt: "The cart in Bizstock on a phone, ready for card, e-wallet or cash",
-      },
-      {
-        src: "/bizstock/phone-stock",
-        w: 1080,
-        h: 2400,
-        alt: "Stock levels in Bizstock on a phone, with low stock flagged",
       },
       {
         src: "/bizstock/phone-ledger",
@@ -119,6 +110,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "alnada-cooling-ecommerce",
+    logo: { src: "/logos/alnada.svg", w: 200, h: 200 },
     name: "Al Nada Store",
     line: "A cooling company with 25 years of customers, finally online.",
     kind: "Client work",
@@ -168,6 +160,12 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "craftflow-operations-platform",
+    logo: {
+      src: "/logos/craftflow-dark.svg",
+      light: "/logos/craftflow-light.svg",
+      w: 260,
+      h: 161,
+    },
     name: "CraftFlow",
     line: "One workspace for a studio that ran on spreadsheets and chat.",
     kind: "Client work",
@@ -217,6 +215,7 @@ export const PROJECTS: Project[] = [
   },
   {
     slug: "quickbeam-offline-file-transfer",
+    logo: { src: "/logos/quickbeam.png", w: 512, h: 512 },
     name: "Quickbeam",
     line: "Sends files between devices with no network at all, if it has to.",
     kind: "Our own product",

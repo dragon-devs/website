@@ -2,8 +2,8 @@
 
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
-import { Sun, Moon } from "lucide-react";
 import Magnet from "@/components/Magnet";
+import { MoonIcon, SunIcon } from "@/components/site/Icons";
 import { useFinePointer } from "@/lib/use-fine-pointer";
 import { cn } from "@/lib/utils";
 
@@ -14,8 +14,8 @@ import { cn } from "@/lib/utils";
  */
 const ThemeIcon = () => (
     <>
-        <Sun size={18} className="dark:hidden" />
-        <Moon size={18} className="hidden dark:block" />
+        <SunIcon size={20} className="dark:hidden" />
+        <MoonIcon size={20} className="hidden dark:block" />
     </>
 );
 

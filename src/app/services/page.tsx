@@ -16,7 +16,7 @@ export default function ServicesPage() {
   return (
     <main>
       <script {...jsonLd(servicesSchema(SERVICES))} />
-      <header className="wrap pb-14 pt-32 md:pb-20 md:pt-44">
+      <header className="wrap pb-12 pt-24 md:pb-16 md:pt-28">
         <h1 className="title-xl max-w-[14ch]">
           Software, from first sketch to long after launch
         </h1>

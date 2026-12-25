@@ -84,9 +84,10 @@ export default function Home() {
       </section>
 
       <section className="wrap grid items-center gap-10 pt-28 md:grid-cols-[minmax(0,20rem)_1fr] md:gap-16 md:pt-40">
-        <div className="max-w-80">
-          <Portrait person={FOUNDER} sizes="20rem" />
-        </div>
+        <Portrait
+          person={FOUNDER}
+          sizes="(min-width: 768px) 20rem, 100vw"
+        />
         <div>
           <h2 className="title-lg">You talk to the people who build it</h2>
           <p className="mt-5 max-w-[54ch] text-lg text-muted-foreground md:text-xl">

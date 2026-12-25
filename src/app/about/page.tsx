@@ -15,7 +15,7 @@ export const metadata: Metadata = pageMeta({
 export default function AboutPage() {
   return (
     <main>
-      <header className="wrap pt-32 md:pt-44">
+      <header className="wrap pt-24 md:pt-28">
         <h1 className="title-xl max-w-[13ch]">
           Small team.
           <br />
