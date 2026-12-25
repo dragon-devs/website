@@ -82,7 +82,7 @@ export const SERVICES: Service[] = [
       "Sync between devices",
       "Barcode and camera",
     ],
-    proof: { slug: "bizstock-inventory-pos-app", text: "See Bizstock" },
+    proof: { slug: "bizstock", text: "See Bizstock" },
   },
   {
     slug: "ai",
@@ -96,7 +96,7 @@ export const SERVICES: Service[] = [
       "On-device AI for private data",
     ],
     proof: {
-      slug: "bizstock-inventory-pos-app",
+      slug: "bizstock",
       text: "See the assistant in Bizstock",
     },
   },
@@ -132,7 +132,7 @@ export const STEPS = [
 export const FAQS = [
   {
     q: "What does dragondevs do?",
-    a: `${STUDIO} We also build our own products, like Bizstock.`,
+    a: `${STUDIO} We also build our own products, like Bizstock, an AI-native business operating system.`,
   },
   {
     q: "How much does a project cost?",

@@ -274,9 +274,11 @@
     }
   }
 
+  /* Sized from its column, so each sentence always fits on one line. */
   .title-hero {
-    font-size: clamp(3.1rem, 1rem + 8.6vw, 8.5rem);
-    line-height: 0.9;
+    font-size: min(13.8cqi, 6.5rem);
+    line-height: 0.95;
+    white-space: nowrap;
     letter-spacing: -0.008em;
   }
   .title-xl {

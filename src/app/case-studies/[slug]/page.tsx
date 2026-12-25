@@ -108,6 +108,15 @@ export default async function ProjectPage({ params }: PageProps) {
             </div>
           ))}
         </div>
+        {project.phones && (
+          <div className="mx-auto grid max-w-4xl grid-cols-3 gap-3 md:gap-8">
+            {project.phones.map((shot) => (
+              <div key={shot.src} className="bg-foreground/10 p-px">
+                <Shot shot={shot} sizes="(min-width: 768px) 18rem, 33vw" />
+              </div>
+            ))}
+          </div>
+        )}
         <Part title="Where it is now">
           <p>{project.result}</p>
         </Part>

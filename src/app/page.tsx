@@ -16,7 +16,7 @@ export default function Home() {
       <script {...jsonLd(faqSchema(FAQS))} />
 
       <section className="wrap grid content-center items-center gap-x-10 pb-16 pt-28 lg:min-h-[min(100svh,54rem)] lg:grid-cols-[1fr_auto]">
-        <div>
+        <div className="@container min-w-0">
           <h1 className="title-hero">
             You need software.
             <br />

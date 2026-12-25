@@ -30,16 +30,18 @@ export interface Project {
   result: string;
   /** The first one is the cover. */
   shots: Shot[];
+  /** Tall phone pictures, shown side by side. */
+  phones?: Shot[];
   seo: { title: string; description: string };
 }
 
 export const PROJECTS: Project[] = [
   {
-    slug: "bizstock-inventory-pos-app",
+    slug: "bizstock",
     name: "Bizstock",
-    line: "Runs a whole business, even when the internet is down.",
+    line: "The AI-native operating system for a whole business.",
     kind: "Our own product",
-    what: "Business operating system",
+    what: "AI-native business operating system",
     year: "2026",
     status: "Live",
     stack: ["Rust", "React", "TypeScript", "SQLite"],
@@ -47,40 +49,72 @@ export const PROJECTS: Project[] = [
     problem:
       "A growing business ends up with a till here, a stock register there, a ledger for who owes what and a spreadsheet to add it all up. Software that promises to replace them usually needs a perfect internet connection.",
     built:
-      "One app for selling, purchasing, stock, accounts, tax and reports. Make a sale and the stock, the customer's balance, the tax and the profit all move with it. The data lives on the device, so nothing waits for a server. When there's a connection, devices catch up with each other.",
+      "One system that runs a business end to end. Selling, purchasing, stock, accounts, staff, tax and reports are all modules inside it, and an AI assistant works across every one. Make a sale and the stock, the customer's balance, the tax and the profit all move with it. The data lives on the device, so nothing waits for a server. When there's a connection, devices catch up with each other.",
     points: [
-      "Works fully offline on Windows and Android",
-      "Fits nine kinds of business, from pharmacies to small factories",
-      "An AI assistant that answers from the business's own records",
+      "Ask it anything about the business and it answers from the real records",
       "Turns a photo of a supplier's bill into a purchase",
+      "Fits nine kinds of business, from pharmacies to small factories",
+      "Works fully offline on Windows and Android",
       "English, Urdu and Arabic",
     ],
     result:
-      "It's live, and we ship updates regularly. It's also how we test our own advice: fast, offline and pleasant to use, all at once.",
+      "It's live, we ship updates regularly, and we're growing it into a platform. It's also how we test our own advice: fast, offline and pleasant to use, all at once.",
     shots: [
       {
         src: "/bizstock/dashboard",
-        w: 1920,
-        h: 1020,
-        alt: "The Bizstock dashboard with revenue, orders, money owed and best sellers",
+        w: 2560,
+        h: 1228,
+        alt: "The Bizstock dashboard with revenue, sales, money owed, money collected and best sellers",
       },
       {
         src: "/bizstock/pos",
-        w: 1920,
-        h: 1020,
+        w: 2560,
+        h: 1360,
         alt: "Selling in Bizstock, with products on the left and a live cart on the right",
       },
       {
+        src: "/bizstock/assistant",
+        w: 2560,
+        h: 1360,
+        alt: "The Bizstock assistant answering a question about best sellers with a summary and a table",
+      },
+      {
         src: "/bizstock/ledger",
-        w: 1920,
-        h: 1020,
+        w: 2560,
+        h: 1360,
         alt: "A customer ledger in Bizstock with every payment and a running balance",
+      },
+      {
+        src: "/bizstock/reports",
+        w: 2560,
+        h: 1360,
+        alt: "The list of reports in Bizstock, from sales and staff to customers",
+      },
+    ],
+    phones: [
+      {
+        src: "/bizstock/phone-till",
+        w: 1080,
+        h: 2400,
+        alt: "The cart in Bizstock on a phone, ready for card, e-wallet or cash",
+      },
+      {
+        src: "/bizstock/phone-stock",
+        w: 1080,
+        h: 2400,
+        alt: "Stock levels in Bizstock on a phone, with low stock flagged",
+      },
+      {
+        src: "/bizstock/phone-ledger",
+        w: 1080,
+        h: 2400,
+        alt: "What one customer owes in Bizstock on a phone, with every payment",
       },
     ],
     seo: {
-      title: "Bizstock: an offline-first business app we built",
+      title: "Bizstock: AI-native business operating system",
       description:
-        "How dragondevs built Bizstock, an app that runs sales, stock, accounts and reports with no internet, with an AI assistant built in.",
+        "How dragondevs built Bizstock, an AI-native operating system that runs a business end to end: selling, stock, accounts, staff, tax and reports, online or offline.",
     },
   },
   {
