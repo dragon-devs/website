@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useCallback, useEffect, useState } from 'react';
+import Link from 'next/link';
+import React, { useEffect, useState } from 'react';
 import { FolderOpen, Home, Mail, Menu, Settings, User, X } from 'lucide-react';
-import { usePathname, useRouter } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { AnimatePresence, motion, useReducedMotion, type Variants } from 'motion/react';
 import Magnet from '@/components/Magnet';
 import ThemeToggle from '@/components/ThemeToggle';
-import { goToContact } from '@/lib/contact-nav';
 import { useFinePointer } from '@/lib/use-fine-pointer';
 import { cn } from '@/lib/utils';
 
@@ -19,10 +19,10 @@ type NavItem = {
 
 const navItems: NavItem[] = [
     { id: 'home', icon: Home, label: 'Home', href: '/' },
-    { id: 'about', icon: User, label: 'About Us', href: '/about' },
+    { id: 'about', icon: User, label: 'About', href: '/about' },
     { id: 'case-studies', icon: FolderOpen, label: 'Work', href: '/case-studies' },
     { id: 'services', icon: Settings, label: 'Services', href: '/services' },
-    { id: 'contact', icon: Mail, label: 'Contact Us', href: '/#contact' },
+    { id: 'contact', icon: Mail, label: 'Contact', href: '/contact' },
 ];
 
 /**
@@ -41,7 +41,7 @@ interface NavIconProps {
     item: NavItem;
     /** Rendered inside the mobile sheet: labels always visible, no blur, no magnet. */
     mobile?: boolean;
-    onNavigate: (item: NavItem) => void;
+    onNavigate?: () => void;
 }
 
 const NavIcon = ({ item, mobile = false, onNavigate }: NavIconProps) => {
@@ -102,29 +102,29 @@ const NavIcon = ({ item, mobile = false, onNavigate }: NavIconProps) => {
        through to the backdrop, which closed the menu instead of navigating. */
     if (mobile) {
         return (
-            <button
-                type="button"
-                onClick={() => onNavigate(item)}
+            <Link
+                href={item.href}
+                onClick={onNavigate}
                 aria-label={item.label}
                 aria-current={isActive ? 'page' : undefined}
                 className="flex items-center gap-3 flex-row-reverse"
             >
                 {iconButton}
                 {label}
-            </button>
+            </Link>
         );
     }
 
     return (
         <div className="relative group">
-            <button
-                type="button"
-                onClick={() => onNavigate(item)}
+            <Link
+                href={item.href}
+                onClick={onNavigate}
                 aria-label={item.label}
                 aria-current={isActive ? 'page' : undefined}
             >
                 {iconButton}
-            </button>
+            </Link>
             {label}
         </div>
     );
@@ -136,7 +136,6 @@ const MinimalNavbar = () => {
     const reduceMotion = useReducedMotion();
 
     const pathname = usePathname();
-    const router = useRouter();
 
     useEffect(() => {
         const timer = setTimeout(() => setIsLoaded(true), 300);
@@ -171,18 +170,6 @@ const MinimalNavbar = () => {
         window.addEventListener('keydown', onKeyDown);
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [isMobileOpen]);
-
-    const navigate = useCallback(
-        (item: NavItem) => {
-            setIsMobileOpen(false);
-            if (item.id === 'contact') {
-                goToContact(router, pathname);
-            } else {
-                router.push(item.href);
-            }
-        },
-        [router, pathname]
-    );
 
     // Short, transform/opacity-only, and orchestrated from the parent so the
     // cascade costs one animation driver instead of five independent ones.
@@ -229,7 +216,7 @@ const MinimalNavbar = () => {
                             opacity: isLoaded ? 1 : 0,
                         }}
                     >
-                        <NavIcon item={item} onNavigate={navigate} />
+                        <NavIcon item={item} />
                     </div>
                 ))}
             </nav>
@@ -284,7 +271,7 @@ const MinimalNavbar = () => {
                             >
                                 {navItems.map(item => (
                                     <motion.div key={item.id} variants={itemVariants}>
-                                        <NavIcon item={item} mobile onNavigate={navigate} />
+                                        <NavIcon item={item} mobile onNavigate={() => setIsMobileOpen(false)} />
                                     </motion.div>
                                 ))}
                             </motion.div>

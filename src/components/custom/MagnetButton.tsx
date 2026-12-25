@@ -2,9 +2,13 @@
 
 import { ArrowRight } from "lucide-react";
 import { motion } from "motion/react";
+import Link from "next/link";
 import type React from "react";
 import Magnet from "@/components/Magnet";
 import { cn } from "@/lib/utils";
+
+/** Pages of our own open without reloading the site. */
+const MotionLink = motion.create(Link);
 
 interface MagnetButtonProps {
   label: string;
@@ -76,7 +80,9 @@ const MagnetButton: React.FC<MagnetButtonProps> = ({
 
   // A disabled control is not navigable, so it stays a <button> even with an href.
   const asLink = Boolean(href) && !disabled;
-  const Component = asLink ? motion.a : motion.button;
+  const Component = (
+    asLink ? (href?.startsWith("/") ? MotionLink : motion.a) : motion.button
+  ) as typeof motion.a;
   const navProps = asLink
     ? {
         href,

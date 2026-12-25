@@ -1,33 +1,52 @@
-'use client';
+import type { Metadata } from "next";
+import { ContactForm } from "@/components/ContactForm";
+import {
+  CALL_URL,
+  CONTACT_EMAIL,
+  pageMeta,
+  WHATSAPP_LABEL,
+  WHATSAPP_URL,
+} from "@/lib/seo";
 
-import React from 'react';
-import Badge from "@/components/hero/Badge";
-import {HeroTitle} from "@/components/hero/HeroTitle";
-import {GradientText} from "@/components/hero/GradientText";
-import {Separator} from "@/components/ui/separator";
-import {ContactSection} from "@/components/ContactSection";
+export const metadata: Metadata = pageMeta({
+  title: "Contact: Get a Plan and a Price",
+  description:
+    "Tell dragondevs what you need built. You'll get a reply within one business day, then a written plan and price. Email, WhatsApp or book a free call.",
+  path: "/contact",
+});
 
-const ContactHero = () => (
-	<section className="relative min-h-[50vh] flex items-center justify-center overflow-hidden">
-		<div className="relative z-10 flex items-center justify-center min-h-[50vh] px-6">
-			<div className="max-w-4xl mx-auto text-center">
-				<Badge>Get in touch</Badge>
-				<HeroTitle mainText="Tell us what" accentText="you're building"/>
-				<GradientText variant="subtle" size="xl" animate animationDelay={0.6}>
-					Send a message or book a call. We'll <strong className="font-semibold text-foreground">get back to you quickly</strong> — and tell you
-					<strong className="font-semibold text-foreground">honestly whether we're the right fit</strong>.
-				</GradientText>
-			</div>
-		</div>
-	</section>
-);
+const WAYS = [
+  { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
+  { label: "WhatsApp", value: WHATSAPP_LABEL, href: WHATSAPP_URL },
+  { label: "Free 30-minute call", value: "Pick a time", href: CALL_URL },
+];
 
-const ContactPage = () => (
-	<main className="min-h-screen">
-		<ContactHero/>
-		<Separator/>
-		<ContactSection/>
-	</main>
-);
-
-export default ContactPage;
+export default function ContactPage() {
+  return (
+    <main className="wrap grid gap-x-16 gap-y-14 pb-28 pt-32 md:pt-44 lg:grid-cols-[5fr_6fr]">
+      <div>
+        <h1 className="title-xl max-w-[12ch]">Tell us what you need.</h1>
+        <p className="mt-6 max-w-[40ch] text-lg text-muted-foreground md:text-xl">
+          Plain words are fine. We reply within one business day, and if
+          we&rsquo;re not the right people for it, we&rsquo;ll say so.
+        </p>
+        <dl className="mt-10 space-y-5">
+          {WAYS.map((way) => (
+            <div key={way.label}>
+              <dt className="text-muted-foreground">{way.label}</dt>
+              <dd>
+                <a
+                  href={way.href}
+                  className="text-xl font-medium underline underline-offset-4 hover:text-primary"
+                >
+                  {way.value}
+                </a>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <ContactForm />
+    </main>
+  );
+}

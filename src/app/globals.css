@@ -7,7 +7,6 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
   --font-display: var(--font-bricolage);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -112,16 +111,7 @@
   --sidebar-border: oklch(0.87 0.004 258);
   --sidebar-ring: oklch(0.52 0.22 255);
 
-  /* Hover glow inside SpotlightCard */
-  --spotlight-glow: color-mix(in oklab, var(--primary) 14%, transparent);
 
-  /* Atmosphere: overhead blue light, plus film grain */
-  --atmosphere-wash: radial-gradient(
-    115% 70% at 50% -12%,
-    color-mix(in oklab, var(--primary) 9%, transparent) 0%,
-    transparent 62%
-  );
-  --grain-opacity: 0.4;
 }
 
 .dark {
@@ -171,14 +161,7 @@
   --sidebar-border: oklch(1 0 0 / 9%);
   --sidebar-ring: oklch(0.75 0.17 248);
 
-  --spotlight-glow: color-mix(in oklab, var(--primary) 18%, transparent);
 
-  --atmosphere-wash: radial-gradient(
-    115% 70% at 50% -12%,
-    color-mix(in oklab, var(--primary) 6%, transparent) 0%,
-    transparent 62%
-  );
-  --grain-opacity: 0.2;
 }
 
 /* ---------------------------------------------------------------------------
@@ -202,21 +185,6 @@
     color-mix(in oklab, var(--ember) 35%, transparent) 84%,
     transparent 100%
   );
-  /* Vertical cut of the same material, for type and fills: lit from above. */
-  --forge-vertical: linear-gradient(
-    180deg,
-    var(--ember-hot) 0%,
-    var(--ember) 46%,
-    var(--ember-deep) 100%
-  );
-  /* Neutral cut, for display type that should stay achromatic but still catch
-     the light. */
-  --forge-steel: linear-gradient(
-    180deg,
-    var(--foreground) 0%,
-    color-mix(in oklab, var(--foreground) 72%, var(--background)) 100%
-  );
-  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23g)'/%3E%3C/svg%3E");
 }
 
 @layer base {
@@ -227,6 +195,8 @@
     scroll-behavior: smooth;
     /* offset for in-page anchors (e.g. #contact) so headings aren't hidden */
     scroll-padding-top: 5rem;
+    /* Text can be selected and copied, but never shows a typing cursor. */
+    caret-color: transparent;
   }
   body {
     /* Geist carries the running text; Bricolage is reserved for headings below.
@@ -248,8 +218,21 @@
     font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
     letter-spacing: -0.032em;
   }
-  h1 {
-    letter-spacing: -0.045em;
+  h1,
+  h2,
+  h3 {
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  input,
+  textarea {
+    caret-color: auto;
   }
 
   ::selection {
@@ -277,17 +260,132 @@
 }
 
 @layer components {
-  /* Section eyebrow. Mono, small, wide-tracked — the register of a spec sheet
-     rather than a marketing kicker, which is the difference between a studio
-     that builds software and one that sells it. */
-  .eyebrow {
-    font-family: var(--font-geist-mono), ui-monospace, monospace;
-    font-size: 0.6875rem;
-    font-weight: 500;
-    line-height: 1;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
+  /* The side bar floats on the right from 64rem up, so the page keeps clear of it. */
+  .wrap {
+    width: 100%;
+    max-width: 78rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .wrap {
+      padding-inline: 6.5rem;
+      max-width: 85rem;
+    }
+  }
+
+  .title-hero {
+    font-size: clamp(3.1rem, 1rem + 8.6vw, 8.5rem);
+    line-height: 0.9;
+    letter-spacing: -0.008em;
+  }
+  .title-xl {
+    font-family: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 800;
+    font-stretch: 75%;
+    font-size: clamp(3rem, 1.6rem + 5.6vw, 6.5rem);
+    line-height: 0.94;
+    letter-spacing: -0.008em;
+  }
+  .title-lg {
+    font-size: clamp(2.5rem, 1.7rem + 3vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.008em;
+  }
+  .title-md {
+    font-size: clamp(2.1rem, 1.6rem + 1.8vw, 3.1rem);
+  }
+
+  /* The same corner as the buttons, cut bigger, for pictures. */
+  .cut {
+    --big: clamp(1.25rem, 3vw, 2.5rem);
+    clip-path: polygon(var(--big) 0, 100% 0, 100% 100%, 0 100%, 0 var(--big));
+  }
+  .project:focus-visible .cut {
+    background: var(--primary);
+    padding: 3px;
+  }
+
+  /* List marker: one claw of the mark. */
+  .slash-item {
+    position: relative;
+    padding-left: 1.6rem;
+  }
+  .slash-item::before {
+    content: "";
+    position: absolute;
+    left: 0.15rem;
+    top: 0.45em;
+    width: 0.75rem;
+    height: 0.75em;
+    background: var(--primary);
+    clip-path: polygon(0 0, 38% 0, 100% 100%, 62% 100%);
+  }
+
+  .faq summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding-block: 1.35rem;
+    cursor: pointer;
+    list-style: none;
+  }
+  .faq summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq summary h3 {
+    font-stretch: 100%;
+    line-height: 1.2;
+  }
+  .faq summary:hover h3 {
     color: var(--primary);
+  }
+  .faq summary::after {
+    content: "";
+    flex: none;
+    width: 1.1rem;
+    height: 1.1rem;
+    background:
+      linear-gradient(currentColor, currentColor) center / 100% 2px no-repeat,
+      linear-gradient(currentColor, currentColor) center / 2px 100% no-repeat;
+    transition: rotate 0.25s;
+  }
+  .faq[open] summary::after {
+    rotate: 45deg;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 3.25rem;
+    padding: 0.75rem 1rem;
+    color: var(--foreground);
+    background: color-mix(in oklab, var(--foreground) 4%, transparent);
+    border: 1px solid color-mix(in oklab, var(--foreground) 45%, transparent);
+    outline: none;
+  }
+  textarea.field {
+    resize: vertical;
+  }
+  .field:focus-visible {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 1px var(--primary);
+  }
+  .field[aria-invalid="true"] {
+    border-color: var(--destructive);
+  }
+  .field option {
+    color: var(--foreground);
+    background: var(--background);
+  }
+
+  /* The mark. The ring is ink, the claws are the brand blue. */
+  .mark {
+    overflow: visible;
+    fill: currentColor;
+  }
+  .claw {
+    fill: var(--primary);
   }
 
   /* The 45-degree cut. Applied to things you can press, never to content
@@ -311,21 +409,6 @@
     );
   }
 
-  /* Type struck in metal: one hue, lit from above. Replaces the three-stop
-     hue-travelling gradients the headings used to run through. */
-  .metal-type {
-    background-image: var(--forge-vertical);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .steel-type {
-    background-image: var(--forge-steel);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
   /* A slab of the same metal. The ramp is drawn oversized and the window on
      it slides upward on hover, so the light appears to rake across the face of
      the plate rather than the whole thing simply getting lighter. */
@@ -339,20 +422,6 @@
     background-position: 0% 6%;
   }
 
-  /* Film grain and a single overhead light, on one fixed layer. */
-  .atmosphere {
-    background-image: var(--atmosphere-wash);
-  }
-  .atmosphere::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background-image: var(--grain);
-    background-size: 140px 140px;
-    opacity: var(--grain-opacity);
-    mix-blend-mode: soft-light;
-    pointer-events: none;
-  }
   /* Toast: chamfered glass plate. Inherits the chamfer-sm cut so it reads as
      a surface in the same family as pills, badges and the back-to-top button,
      but never as a pressable control (no forge-fill). */
@@ -406,70 +475,55 @@
   animation: nudge-x 2.4s ease-in-out infinite;
 }
 
-/* Scroll cue: a spark running down a wire. transform + opacity only, so it
-   stays on the compositor. */
-@keyframes spark-fall {
-  0% {
-    transform: translateY(-120%);
+/* ---------------------------------------------------------------------------
+   The one big moment: on the home page the mark is slashed together. The claws
+   come in along their own diagonal, one after another, and the ring takes the hit.
+
+   CSS, not a script, and everything rests where it belongs: with no JavaScript
+   or no animation the mark is simply there.
+   --------------------------------------------------------------------------- */
+@keyframes slash {
+  from {
     opacity: 0;
+    transform: translate(-190px, -190px);
   }
-  22%,
-  72% {
+  30% {
     opacity: 1;
   }
-  100% {
-    transform: translateY(420%);
-    opacity: 0;
-  }
 }
-
-.spark-fall {
-  animation: spark-fall 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-/* ---------------------------------------------------------------------------
-   On-load entrance reveals.
-
-   These replace motion's `initial={{opacity: 0, y: 30}}` on above-the-fold
-   content. `initial` is serialised into the server-rendered HTML as
-   `style="opacity:0;transform:translateY(30px)"`, and only cleared once the
-   client bundle hydrates. Crawlers that read HTML without executing JavaScript
-   — SEO auditors, Bing, and most AI/LLM crawlers — read that as hidden
-   content, which is why audits reported "no H1 heading specified" on pages
-   whose <h1> is plainly in the markup.
-
-   A CSS animation has no such problem: the element's *resting* style is
-   visible, and `animation-fill-mode: backwards` supplies the hidden start
-   state only while the animation is pending or running. Nothing is hidden in
-   the HTML, and the reveal now also runs before hydration rather than after.
-   --------------------------------------------------------------------------- */
-@keyframes reveal-up {
-  from {
-    opacity: 0;
-    transform: translateY(var(--reveal-distance, 1.875rem));
-  }
-}
-
-@keyframes reveal-fade {
+@keyframes take-hit {
   from {
     opacity: 0;
   }
+  35%,
+  60% {
+    opacity: 1;
+    transform: none;
+  }
+  70% {
+    transform: translate(9px, 9px);
+  }
+  84% {
+    transform: translate(-3px, -3px);
+  }
 }
-
-.reveal-up,
-.reveal-fade {
-  animation-duration: var(--reveal-duration, 0.6s);
-  animation-delay: var(--reveal-delay, 0s);
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  animation-fill-mode: backwards;
+.mark-slash .claw {
+  animation: slash 0.38s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
 }
-
-.reveal-up {
-  animation-name: reveal-up;
+.mark-slash .claw-1 {
+  animation-delay: 0.62s;
 }
-
-.reveal-fade {
-  animation-name: reveal-fade;
+.mark-slash .claw-2 {
+  animation-delay: 0.36s;
+}
+.mark-slash .claw-3 {
+  animation-delay: 0.49s;
+}
+.mark-slash .claw-4 {
+  animation-delay: 0.23s;
+}
+.mark-slash .mark-ring {
+  animation: take-hit 1.15s ease-out backwards;
 }
 
 /* Respect users who prefer less motion */

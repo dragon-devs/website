@@ -1,249 +1,144 @@
-import {Metadata} from 'next';
-import {notFound} from 'next/navigation';
-import CaseStudyDetailsPage from '@/components/CaseStudyDetailsPage';
-import {CaseStudyDetails} from '@/lib/case-study';
-import {caseStudies} from '@/lib/case-study';
-import {Separator} from "@/components/ui/separator";
-import {CTASection} from "@/components/CTASection";
-import React from "react";
-import {SITE_URL} from "@/lib/seo";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import MagnetButton from "@/components/custom/MagnetButton";
+import { Closer } from "@/components/site/Closer";
+import { Shot } from "@/components/site/Shot";
+import { PROJECTS } from "@/data/work";
+import { jsonLd, pageMeta, projectSchema } from "@/lib/seo";
 
 interface PageProps {
-	params: Promise<{
-		slug: string;
-	}>;
+  params: Promise<{ slug: string }>;
 }
 
-// Generate static params for all case studies
-export async function generateStaticParams() {
-	return caseStudies.map((study) => ({
-		slug: study.slug,
-	}));
+/** Only these addresses exist. Anything else is a real 404. */
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return PROJECTS.map(({ slug }) => ({ slug }));
 }
 
-// Get case study data
-function getCaseStudy(slug: string): CaseStudyDetails | undefined {
-	return caseStudies.find((study) => study.slug === slug);
+export async function generateMetadata({
+  params,
+}: PageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const project = PROJECTS.find((p) => p.slug === slug);
+  if (!project) return {};
+  const cover = project.shots[0];
+  return pageMeta({
+    ...project.seo,
+    path: `/case-studies/${slug}`,
+    image: {
+      url: `${cover.src}-dark.png`,
+      width: cover.w,
+      height: cover.h,
+      alt: cover.alt,
+    },
+  });
 }
 
-// Generate metadata for SEO
-export async function generateMetadata({params}: PageProps): Promise<Metadata> {
-	const {slug} = await params;
-	const caseStudy = getCaseStudy(slug);
+export default async function ProjectPage({ params }: PageProps) {
+  const { slug } = await params;
+  const index = PROJECTS.findIndex((p) => p.slug === slug);
+  if (index < 0) notFound();
+  const project = PROJECTS[index];
+  const next = PROJECTS[(index + 1) % PROJECTS.length];
+  const [cover, ...shots] = project.shots;
 
-	if (!caseStudy) {
-		return {
-			title: 'Case Study Not Found',
-			description: 'The requested case study could not be found.',
-		};
-	}
+  const facts = [
+    ["What", project.what],
+    ["For", project.kind === "Client work" ? "A client" : "Ourselves"],
+    ["Year", project.year],
+    ["Status", project.status],
+    ["Built with", project.stack.join(", ")],
+  ];
 
-	const {seo} = caseStudy;
+  return (
+    <main>
+      <script {...jsonLd(projectSchema(project))} />
+      <header className="wrap pt-32 md:pt-44">
+        <h1 className="title-xl">{project.name}</h1>
+        <p className="mt-4 max-w-[34ch] text-balance text-2xl text-muted-foreground md:text-3xl md:leading-snug">
+          {project.line}
+        </p>
+        {project.link && (
+          <div className="mt-8 w-fit">
+            <MagnetButton
+              label={`Visit ${project.link.label}`}
+              href={project.link.href}
+              external
+            />
+          </div>
+        )}
+        <div className="cut mt-12 bg-foreground/10 p-px">
+          <Shot
+            shot={cover}
+            sizes="(min-width: 1024px) 72rem, 100vw"
+            className="cut"
+          />
+        </div>
+        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-5">
+          {facts.map(([term, value]) => (
+            <div key={term}>
+              <dt className="text-muted-foreground">{term}</dt>
+              <dd className="font-medium">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
 
-	// Only honour an authored canonical if it actually points at this site.
-	// The seed data shipped `https://yoursite.com/...`, which told Google the
-	// canonical version of this page lived on a foreign domain and dropped the
-	// page from the index. Anything off-domain falls back to the real path.
-	const canonicalPath = `/case-studies/${slug}`;
-	const canonical =
-		seo.canonical && seo.canonical.startsWith(SITE_URL)
-			? seo.canonical
-			: canonicalPath;
-
-	return {
-		title: seo.title,
-		description: seo.description,
-		keywords: seo.keywords,
-		authors: [{name: 'dragondevs'}],
-		creator: 'dragondevs',
-		publisher: 'dragondevs',
-
-		// Open Graph
-		openGraph: {
-			title: seo.title,
-			description: seo.description,
-			url: canonical,
-			siteName: 'dragondevs',
-			images: [
-				{
-					url: seo.ogImage || caseStudy.heroImage,
-					width: 1200,
-					height: 630,
-					alt: caseStudy.title,
-				},
-			],
-			locale: 'en_US',
-			type: 'article',
-		},
-
-		// Twitter
-		twitter: {
-			card: 'summary_large_image',
-			title: seo.title,
-			description: seo.description,
-			images: [seo.ogImage || caseStudy.heroImage],
-			creator: '@dragondevs_',
-		},
-
-		// Additional metadata
-		robots: {
-			index: true,
-			follow: true,
-			googleBot: {
-				index: true,
-				follow: true,
-				'max-video-preview': -1,
-				'max-image-preview': 'large',
-				'max-snippet': -1,
-			},
-		},
-
-		// Canonical URL
-		alternates: {
-			canonical,
-		},
-
-		// Additional tags
-		other: {
-			'article:author': 'dragondevs',
-			'article:section': caseStudy.category,
-			'article:tag': caseStudy.technologies.join(', '),
-		},
-	};
+      <div className="wrap space-y-16 pt-20 md:space-y-20 md:pt-28">
+        <Part title="The problem">
+          <p>{project.problem}</p>
+        </Part>
+        <Part title="What we built">
+          <p>{project.built}</p>
+          <ul className="mt-7 space-y-2.5">
+            {project.points.map((point) => (
+              <li key={point} className="slash-item">
+                {point}
+              </li>
+            ))}
+          </ul>
+        </Part>
+        <div className="grid gap-8 md:grid-cols-2">
+          {shots.map((shot) => (
+            <div key={shot.src} className="self-start bg-foreground/10 p-px">
+              <Shot shot={shot} sizes="(min-width: 768px) 36rem, 100vw" />
+            </div>
+          ))}
+        </div>
+        <Part title="Where it is now">
+          <p>{project.result}</p>
+        </Part>
+        <p className="border-t border-border pt-8 text-lg">
+          Next project:{" "}
+          <Link
+            href={`/case-studies/${next.slug}`}
+            className="font-medium underline underline-offset-4 hover:text-primary"
+          >
+            {next.name}
+          </Link>
+        </p>
+      </div>
+      <Closer />
+    </main>
+  );
 }
 
-const CaseStudyPage = async ({params}: PageProps) => {
-	const {slug} = await params;
-	const caseStudy = getCaseStudy(slug);
-
-	if (!caseStudy) {
-		notFound();
-	}
-
-	const canonicalUrl = `${SITE_URL}/case-studies/${slug}`;
-
-	// TechArticle structured data. Every field is sourced from the case study
-	// itself — nothing is fabricated. Helps search engines understand the page
-	// as a written case study authored by dragondevs.
-	const structuredData = {
-		"@context": "https://schema.org",
-		"@type": "TechArticle",
-		headline: caseStudy.seo.title,
-		description: caseStudy.seo.description,
-		image: caseStudy.seo.ogImage || caseStudy.heroImage,
-		datePublished: `${caseStudy.year}-01-01`,
-		author: { "@type": "Organization", name: "dragondevs", url: SITE_URL },
-		publisher: {
-			"@type": "Organization",
-			name: "dragondevs",
-			logo: {
-				"@type": "ImageObject",
-				url: `${SITE_URL}/svg-transparent-black.svg`,
-			},
-		},
-		mainEntityOfPage: { "@type": "WebPage", "@id": canonicalUrl },
-		keywords: caseStudy.seo.keywords.join(", "),
-		articleSection: caseStudy.category,
-	};
-
-	// Breadcrumb trail: Home › Case Studies › <this study>. Helps search engines
-	// render breadcrumbs in results and understand the site hierarchy.
-	const breadcrumbData = {
-		"@context": "https://schema.org",
-		"@type": "BreadcrumbList",
-		itemListElement: [
-			{ "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
-			{ "@type": "ListItem", position: 2, name: "Case Studies", item: `${SITE_URL}/case-studies` },
-			{ "@type": "ListItem", position: 3, name: caseStudy.title, item: canonicalUrl },
-		],
-	};
-
-	return (
-		<main>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{__html: JSON.stringify(structuredData)}}
-			/>
-			<script
-				type="application/ld+json"
-				dangerouslySetInnerHTML={{__html: JSON.stringify(breadcrumbData)}}
-			/>
-			<CaseStudyDetailsPage caseStudy={caseStudy}/>
-			<Separator/>
-			<CTASection/>
-			<Separator/>
-		</main>
-	);
+function Part({
+  title,
+  children,
+}: {
+  title: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section className="grid gap-x-12 gap-y-4 md:grid-cols-[4fr_7fr]">
+      <h2 className="title-md">{title}</h2>
+      <div className="max-w-[60ch] text-lg md:text-xl md:leading-relaxed">
+        {children}
+      </div>
+    </section>
+  );
 }
-
-export default CaseStudyPage;
-
-//
-// // JSON-LD Structured Data Component
-// export function CaseStudyStructuredData({ caseStudy }: { caseStudy: CaseStudyDetails }) {
-// 	const structuredData = {
-// 		'@context': 'https://schema.org',
-// 		'@type': 'TechArticle',
-// 		headline: caseStudy.title,
-// 		description: caseStudy.description,
-// 		image: caseStudy.heroImage,
-// 		datePublished: `${caseStudy.year}-01-01`,
-// 		dateModified: `${caseStudy.year}-12-31`,
-// 		author: {
-// 			'@type': 'Organization',
-// 			name: 'dragondevs',
-// 			url: 'https://dragondevs.co',
-// 		},
-// 		publisher: {
-// 			'@type': 'Organization',
-// 			name: 'dragondevs',
-// 			logo: {
-// 				'@type': 'ImageObject',
-// 				url: 'https://dragondevs.co/logo.png',
-// 			},
-// 		},
-// 		mainEntityOfPage: {
-// 			'@type': 'WebPage',
-// 			'@id': `https://dragondevs.co/case-studies/${caseStudy.slug}`,
-// 		},
-// 		keywords: caseStudy.seo.keywords.join(', '),
-// 		articleSection: caseStudy.category,
-// 		about: {
-// 			'@type': 'Thing',
-// 			name: caseStudy.title,
-// 		},
-// 	};
-//
-// 	// Add client/company info if available
-// 	if (caseStudy.client) {
-// 		structuredData.about = {
-// 			'@type': 'Organization',
-// 			name: caseStudy.client.name,
-// 			url: caseStudy.client.website,
-// 			industry: caseStudy.client.industry,
-// 		};
-// 	}
-//
-// 	return (
-// 		<script
-// 			type="application/ld+json"
-// 			dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
-// 		/>
-// 	);
-// }
-//
-// // Layout wrapper with structured data
-// export function CaseStudyLayout({
-// 	                                children,
-// 	                                caseStudy
-//                                 }: {
-// 	children: React.ReactNode;
-// 	caseStudy: CaseStudyDetails;
-// }) {
-// 	return (
-// 		<>
-// 			<CaseStudyStructuredData caseStudy={caseStudy} />
-// 			{children}
-// 		</>
-// 	);
-// }

@@ -43,8 +43,9 @@ const BackToTopButton = () => {
 						duration: 0.35,
 						ease: [0.16, 1, 0.3, 1], // smoother, iOS-like easing
 					}}
-					whileHover={{ scale: 1.12 }}
 					whileTap={{ scale: 0.94 }}
+					type="button"
+					aria-label="Back to top"
 					onClick={scrollToTop}
 					className={`${baseStyles} ${themeBg} ${themeBorder} hover:bg-primary/20 hover:border-primary/40`}
 				>
