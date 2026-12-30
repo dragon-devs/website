@@ -11,6 +11,12 @@ export interface Shot {
   w: number;
   h: number;
   alt: string;
+  /**
+   * Kept in the list but not shown, because people were copying the app from
+   * its pictures. Its files live in /hidden-pictures, where they have no
+   * address. To show it again, move them back to /public and remove this.
+   */
+  hidden?: boolean;
 }
 
 export interface Project {
@@ -37,7 +43,7 @@ export interface Project {
   seo: { title: string; description: string };
 }
 
-export const PROJECTS: Project[] = [
+const ALL_PROJECTS: Project[] = [
   {
     slug: "bizstock",
     name: "Bizstock",
@@ -100,6 +106,7 @@ export const PROJECTS: Project[] = [
         w: 1080,
         h: 2400,
         alt: "What one customer owes in Bizstock on a phone, with every payment",
+        hidden: true,
       },
     ],
     seo: {
@@ -263,3 +270,12 @@ export const PROJECTS: Project[] = [
     },
   },
 ];
+
+const shown = (shot: Shot) => !shot.hidden;
+
+/** What the site uses: every project, without its hidden pictures. */
+export const PROJECTS: Project[] = ALL_PROJECTS.map((project) => ({
+  ...project,
+  shots: project.shots.filter(shown),
+  phones: project.phones?.filter(shown),
+}));
